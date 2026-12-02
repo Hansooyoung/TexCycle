@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0-beta.1] - 2026-12-02
+
 ### Added
 - Reproducible two-phase MobileNetV2 TFLite training and evaluation script (`scripts/train_tflite_model.py`).
 - Curated open-source training dataset (`dataset_texcycle_verified/`, 290 visually audited images across 8 classes) with license provenance (`manifest.csv`) and evaluation report (`model_eval_report.json`).
