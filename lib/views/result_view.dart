@@ -46,28 +46,33 @@ class _ResultViewState extends State<ResultView> {
     File? savedImageFile;
 
     try {
-      // 1. Kompresi gambar: resize lebar 640px, JPG quality 70% (Anomali #4 & Spesifikasi 8.2)
-      final appDir = await getApplicationDocumentsDirectory();
-      final fileName = 'scan_${DateTime.now().millisecondsSinceEpoch}.jpg';
-      final targetPath = '${appDir.path}/$fileName';
+      String savedPath = widget.imageFile.path;
 
-      final rawBytes = await widget.imageFile.readAsBytes();
-      final decoded = img.decodeImage(rawBytes);
+      if (!kIsWeb) {
+        // 1. Kompresi gambar: resize lebar 640px, JPG quality 70%
+        final appDir = await getApplicationDocumentsDirectory();
+        final fileName = 'scan_${DateTime.now().millisecondsSinceEpoch}.jpg';
+        final targetPath = '${appDir.path}/$fileName';
 
-      if (decoded != null) {
-        final resized = img.copyResize(decoded, width: 640);
-        final compressedBytes = img.encodeJpg(resized, quality: 70);
-        savedImageFile = File(targetPath);
-        await savedImageFile.writeAsBytes(compressedBytes);
-      } else {
-        // Fallback jika decoding gagal
-        savedImageFile = await widget.imageFile.copy(targetPath);
+        final rawBytes = await widget.imageFile.readAsBytes();
+        final decoded = img.decodeImage(rawBytes);
+
+        if (decoded != null) {
+          final resized = img.copyResize(decoded, width: 640);
+          final compressedBytes = img.encodeJpg(resized, quality: 70);
+          savedImageFile = File(targetPath);
+          await savedImageFile.writeAsBytes(compressedBytes);
+        } else {
+          // Fallback jika decoding gagal
+          savedImageFile = await widget.imageFile.copy(targetPath);
+        }
+        savedPath = savedImageFile.path;
       }
 
       // 2. Insert ke SQLite dengan Transaction Rollback (Anomali #7)
       final nowStr = DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.now());
       final record = ScanRecord(
-        imagePath: savedImageFile.path,
+        imagePath: savedPath,
         jenisId: widget.classification.jenisId,
         labelNama: widget.classification.labelNama,
         kategoriB3: widget.classification.isB3 ? 1 : 0,
@@ -87,9 +92,9 @@ class _ResultViewState extends State<ResultView> {
           _isSaved = true;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            backgroundColor: Color(0xFF2E7D32),
-            content: Text('Riwayat identifikasi dan foto berhasil disimpan.'),
+          SnackBar(
+            backgroundColor: const Color(0xFF2E7D32),
+            content: Text(AppText.savedSuccess),
           ),
         );
       }
@@ -457,7 +462,7 @@ class _ResultViewState extends State<ResultView> {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  'Ide Kreasi & Proyek Daur Ulang DIY',
+                                  AppText.upcyclingTitle,
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 13,
@@ -470,7 +475,9 @@ class _ResultViewState extends State<ResultView> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'Limbah ini dapat langsung disulap menjadi produk bernilai tambah tinggi dengan panduan berikut:',
+                            AppLocale.isEn
+                                ? 'These scraps can be upcycled into value-added products with the following guides:'
+                                : 'Limbah ini dapat langsung diolah menjadi produk bernilai tambah dengan panduan berikut:',
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.grey.shade700,
@@ -721,13 +728,19 @@ class _ResultViewState extends State<ResultView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.edit_note, size: 20, color: Colors.black87),
-                        SizedBox(width: 6),
+                        const Icon(
+                          Icons.edit_note,
+                          size: 20,
+                          color: Colors.black87,
+                        ),
+                        const SizedBox(width: 6),
                         Text(
-                          'Catatan Tambahan (Opsional):',
-                          style: TextStyle(
+                          AppLocale.isEn
+                              ? 'Additional Notes (Optional):'
+                              : 'Catatan Tambahan (Opsional):',
+                          style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 13,
                           ),
@@ -738,8 +751,9 @@ class _ResultViewState extends State<ResultView> {
                     TextField(
                       controller: _notesController,
                       decoration: InputDecoration(
-                        hintText:
-                            'Contoh: Sisa kain katun combed, berat ±2.5 kg',
+                        hintText: AppLocale.isEn
+                            ? 'e.g. Combed cotton scraps, weight ~2.5 kg'
+                            : 'Contoh: Sisa kain katun combed, berat ±2.5 kg',
                         hintStyle: TextStyle(
                           color: Colors.grey.shade400,
                           fontSize: 12,

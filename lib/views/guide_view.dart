@@ -70,6 +70,11 @@ class _GuideViewState extends State<GuideView> {
                     'benang',
                     AppLocale.isEn ? 'Yarn / Thread' : 'Sisa Benang',
                   ),
+                  const SizedBox(width: 8),
+                  _buildTabChip(
+                    'kemasan',
+                    AppLocale.isEn ? 'Packaging' : 'Kemasan',
+                  ),
                 ],
               ),
             ),

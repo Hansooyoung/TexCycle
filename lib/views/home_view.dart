@@ -408,16 +408,16 @@ class _HomeViewState extends State<HomeView> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE8F5E9),
+                        color: const Color(0xFFEEF2FF),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFA5D6A7)),
+                        border: Border.all(color: const Color(0xFFC5CAE9)),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Icon(
                             Icons.construction_rounded,
-                            color: Color(0xFF2E7D32),
+                            color: Color(0xFF3949AB),
                             size: 24,
                           ),
                           const SizedBox(width: 10),
@@ -433,7 +433,7 @@ class _HomeViewState extends State<HomeView> {
                                         style: const TextStyle(
                                           fontWeight: FontWeight.bold,
                                           fontSize: 12,
-                                          color: Color(0xFF1B5E20),
+                                          color: Color(0xFF1A237E),
                                         ),
                                       ),
                                     ),
@@ -443,7 +443,7 @@ class _HomeViewState extends State<HomeView> {
                                         vertical: 2,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFF2E7D32),
+                                        color: const Color(0xFF3949AB),
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Text(
@@ -463,7 +463,7 @@ class _HomeViewState extends State<HomeView> {
                                   AppText.scanInDevelopmentMsg,
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF2E7D32),
+                                    color: Color(0xFF283593),
                                     height: 1.3,
                                   ),
                                 ),
@@ -624,7 +624,7 @@ class _HomeViewState extends State<HomeView> {
             Text(
               subtitle,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 9),
+              style: TextStyle(color: Colors.grey.shade600, fontSize: 10.5),
             ),
           ],
         ),

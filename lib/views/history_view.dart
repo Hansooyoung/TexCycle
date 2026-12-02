@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:universal_io/io.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +23,7 @@ class _HistoryViewState extends State<HistoryView> {
   bool _isLoading = true;
   String _selectedFilter = 'all'; // 'all', 'non_b3', 'b3', 'uncertain'
   final TextEditingController _searchController = TextEditingController();
+  Timer? _searchDebounce;
 
   @override
   void initState() {
@@ -30,8 +33,14 @@ class _HistoryViewState extends State<HistoryView> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _onSearchChanged(String _) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 250), _loadScans);
   }
 
   Future<void> _loadScans() async {
@@ -51,7 +60,26 @@ class _HistoryViewState extends State<HistoryView> {
   Future<void> _handleExportCsv() async {
     if (_scans.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tidak ada data riwayat untuk diekspor.')),
+        SnackBar(
+          content: Text(
+            AppLocale.isEn
+                ? 'No scan history available to export.'
+                : 'Tidak ada data riwayat untuk diekspor.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (kIsWeb) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocale.isEn
+                ? 'Local CSV file export is supported on Android/iOS mobile builds.'
+                : 'Ekspor file CSV lokal didukung pada versi mobile Android/iOS.',
+          ),
+        ),
       );
       return;
     }
@@ -62,12 +90,16 @@ class _HistoryViewState extends State<HistoryView> {
         showDialog(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Ekspor Laporan Selesai'),
-            content: Text('Laporan riwayat telah disimpan di:\n${file.path}'),
+            title: Text(
+              AppLocale.isEn ? 'Export Completed' : 'Ekspor Laporan Selesai',
+            ),
+            content: Text(
+              '${AppLocale.isEn ? 'Report saved to:' : 'Laporan riwayat telah disimpan di:'}\n${file.path}',
+            ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Tutup'),
+                child: Text(AppText.close),
               ),
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
@@ -78,9 +110,9 @@ class _HistoryViewState extends State<HistoryView> {
                   CsvExportService.shareCsv(file);
                 },
                 icon: const Icon(Icons.share, color: Colors.white, size: 16),
-                label: const Text(
-                  'Bagikan via WA / Email',
-                  style: TextStyle(color: Colors.white),
+                label: Text(
+                  AppText.shareCsv,
+                  style: const TextStyle(color: Colors.white),
                 ),
               ),
             ],
@@ -89,8 +121,13 @@ class _HistoryViewState extends State<HistoryView> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Gagal mengekspor CSV: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${AppLocale.isEn ? 'Failed to export CSV:' : 'Gagal mengekspor CSV:'} $e',
+            ),
+          ),
+        );
       }
     }
   }
@@ -99,16 +136,25 @@ class _HistoryViewState extends State<HistoryView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Hapus Catatan Scan?'),
-        content: Text('Yakin ingin menghapus riwayat "${scan.labelNama}"?'),
+        title: Text(
+          AppLocale.isEn ? 'Delete Scan Record?' : 'Hapus Catatan Scan?',
+        ),
+        content: Text(
+          AppLocale.isEn
+              ? 'Are you sure you want to delete "${scan.labelNama}"?'
+              : 'Yakin ingin menghapus riwayat "${scan.labelNama}"?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
+            child: Text(AppText.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Hapus', style: TextStyle(color: Colors.red)),
+            child: Text(
+              AppText.delete,
+              style: const TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),
@@ -121,9 +167,13 @@ class _HistoryViewState extends State<HistoryView> {
       );
       _loadScans();
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Catatan scan dihapus.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocale.isEn ? 'Scan record deleted.' : 'Catatan scan dihapus.',
+            ),
+          ),
+        );
       }
     }
   }
@@ -427,7 +477,7 @@ class _HistoryViewState extends State<HistoryView> {
               children: [
                 TextField(
                   controller: _searchController,
-                  onChanged: (_) => _loadScans(),
+                  onChanged: _onSearchChanged,
                   decoration: InputDecoration(
                     hintText: AppText.searchHint,
                     prefixIcon: const Icon(Icons.search, size: 20),

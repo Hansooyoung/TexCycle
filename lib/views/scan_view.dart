@@ -36,7 +36,9 @@ class _ScanViewState extends State<ScanView>
   double _maxZoom = 1.0;
 
   // Feedback Dinamis Real-Time
-  String _feedbackMessage = 'Mengalibrasi sensor lensa...';
+  String _feedbackMessage = AppLocale.isEn
+      ? 'Calibrating camera lens sensor...'
+      : 'Mengalibrasi sensor lensa...';
   Color _feedbackColor = Colors.greenAccent;
   IconData _feedbackIcon = Icons.sensors;
 
@@ -290,7 +292,7 @@ class _ScanViewState extends State<ScanView>
     try {
       setState(() {
         _isProcessing = true;
-        _feedbackMessage = 'Memotret citra resolusi tinggi...';
+        _feedbackMessage = AppText.capturingPhoto;
         _feedbackColor = Colors.white;
       });
 
@@ -379,14 +381,17 @@ class _ScanViewState extends State<ScanView>
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.error_outline, color: Colors.red, size: 28),
-            SizedBox(width: 8),
+            const Icon(Icons.error_outline, color: Colors.red, size: 28),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Objek Tidak Dikenali',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                AppText.unkObjectTitle,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -403,7 +408,7 @@ class _ScanViewState extends State<ScanView>
               Navigator.pop(context);
               _startImageStreamSafely();
             },
-            child: const Text('Foto Ulang'),
+            child: Text(AppText.unkObjectBtn),
           ),
         ],
       ),
@@ -416,14 +421,21 @@ class _ScanViewState extends State<ScanView>
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: Colors.orange, size: 28),
-            SizedBox(width: 8),
+            const Icon(
+              Icons.warning_amber_rounded,
+              color: Colors.orange,
+              size: 28,
+            ),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Akurasi Sedang',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                AppText.moderateAccuracyTitle,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -452,7 +464,7 @@ class _ScanViewState extends State<ScanView>
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      'Prediksi: ${result.labelNama} (${(result.confidence * 100).toStringAsFixed(1)}%)',
+                      '${AppLocale.isEn ? 'Prediction' : 'Prediksi'}: ${result.labelNama} (${(result.confidence * 100).toStringAsFixed(1)}%)',
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -471,9 +483,9 @@ class _ScanViewState extends State<ScanView>
               Navigator.pop(context);
               _startImageStreamSafely();
             },
-            child: const Text(
-              'Foto Ulang',
-              style: TextStyle(
+            child: Text(
+              AppText.moderateAccuracyBtnRetake,
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Colors.green,
               ),
@@ -484,9 +496,9 @@ class _ScanViewState extends State<ScanView>
               Navigator.pop(context);
               _navigateToResult(imageFile, result);
             },
-            child: const Text(
-              'Tetap Simpan',
-              style: TextStyle(color: Colors.grey),
+            child: Text(
+              AppText.moderateAccuracyBtnAccept,
+              style: const TextStyle(color: Colors.grey),
             ),
           ),
         ],
@@ -699,38 +711,46 @@ class _ScanViewState extends State<ScanView>
                             ),
                           ),
 
-                          // 4. Laser Scanning Bar Animasi
-                          AnimatedBuilder(
-                            animation: _scannerAnimation,
-                            builder: (context, child) {
-                              return Positioned(
-                                top:
-                                    MediaQuery.of(context).size.height *
-                                    0.4 *
-                                    _scannerAnimation.value,
-                                left: 0,
-                                right: 0,
-                                child: Container(
-                                  height: 2,
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Colors.transparent,
-                                        _feedbackColor.withValues(alpha: 0.8),
-                                        Colors.transparent,
-                                      ],
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: _feedbackColor.withValues(
-                                          alpha: 0.5,
+                          // 4. Laser Scanning Bar Animasi (mengikuti tinggi aktual viewfinder)
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              return AnimatedBuilder(
+                                animation: _scannerAnimation,
+                                builder: (context, child) {
+                                  return Stack(
+                                    children: [
+                                      Positioned(
+                                        top:
+                                            constraints.maxHeight *
+                                            _scannerAnimation.value,
+                                        left: 0,
+                                        right: 0,
+                                        child: Container(
+                                          height: 2,
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              colors: [
+                                                Colors.transparent,
+                                                _feedbackColor.withValues(
+                                                  alpha: 0.8,
+                                                ),
+                                                Colors.transparent,
+                                              ],
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: _feedbackColor
+                                                    .withValues(alpha: 0.5),
+                                                blurRadius: 8,
+                                                spreadRadius: 1,
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                        blurRadius: 8,
-                                        spreadRadius: 1,
                                       ),
                                     ],
-                                  ),
-                                ),
+                                  );
+                                },
                               );
                             },
                           ),
@@ -792,18 +812,20 @@ class _ScanViewState extends State<ScanView>
                                       ),
                                       borderRadius: BorderRadius.circular(16),
                                     ),
-                                    child: const Row(
+                                    child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        Icon(
+                                        const Icon(
                                           Icons.vibration,
                                           size: 12,
                                           color: Colors.white,
                                         ),
-                                        SizedBox(width: 4),
+                                        const SizedBox(width: 4),
                                         Text(
-                                          'Menstabilkan...',
-                                          style: TextStyle(
+                                          AppLocale.isEn
+                                              ? 'Stabilizing...'
+                                              : 'Menstabilkan...',
+                                          style: const TextStyle(
                                             fontSize: 10,
                                             color: Colors.white,
                                             fontWeight: FontWeight.bold,
@@ -834,18 +856,18 @@ class _ScanViewState extends State<ScanView>
                                           ),
                                         ],
                                       ),
-                                      child: const Row(
+                                      child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Icon(
+                                          const Icon(
                                             Icons.flash_on,
                                             size: 13,
                                             color: Colors.white,
                                           ),
-                                          SizedBox(width: 4),
+                                          const SizedBox(width: 4),
                                           Text(
-                                            'Nyalakan Flash',
-                                            style: TextStyle(
+                                            AppText.btnFlashOn,
+                                            style: const TextStyle(
                                               color: Colors.white,
                                               fontSize: 11,
                                               fontWeight: FontWeight.bold,
@@ -994,10 +1016,10 @@ class _ScanViewState extends State<ScanView>
                           ),
                         ),
                         const SizedBox(height: 24),
-                        const Text(
-                          'Menganalisis Serat & Komposisi Limbah...',
+                        Text(
+                          AppText.analyzingImage,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 15,
                             fontWeight: FontWeight.bold,

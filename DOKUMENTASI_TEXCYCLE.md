@@ -28,7 +28,7 @@ TexCycle mengusung prinsip antarmuka **Minimalis, Fungsional, dan Bebas Emotikon
 
 ## 2. DESAIN TAMPILAN, STRUKTUR HALAMAN, & RINCIAN FITUR SISTEM
 
-Aplikasi **TexCycle Versi 1.2** dirancang dengan arsitektur navigasi datar (*flat navigation*) yang terdiri dari 7 layar operasional utama. Setiap halaman dirancang ergonomis untuk mendukung kemudahan dan kecepatan kerja pengrajin di lantai produksi konveksi:
+Aplikasi **TexCycle Versi 1.3** dirancang dengan arsitektur navigasi datar (*flat navigation*) yang terdiri dari 7 layar operasional utama. Setiap halaman dirancang ergonomis untuk mendukung kemudahan dan kecepatan kerja pengrajin di lantai produksi konveksi:
 
 ---
 
@@ -38,7 +38,7 @@ Aplikasi **TexCycle Versi 1.2** dirancang dengan arsitektur navigasi datar (*fla
   - Judul aplikasi *TexCycle* dan subjudul *Platform Tata Kelola & Daur Ulang Tekstil*.
   - Linear progress bar dinamis berefek pendaran hijau neon (`greenAccent`).
   - Teks status tahapan proses inisialisasi asinkron yang berjalan di latar belakang.
-  - Label versi rilis: *Versi 1.2 • 100% On-Device Engine*.
+  - Label versi rilis: *Versi 1.3 • 100% On-Device Engine*.
 * **Fitur Teknis (Fitur Apa Saja):**
   - **Inisialisasi Paralel Asinkron**: Memuat koneksi basis data SQLite, memanaskan bobot model AI MobileNetV2 ke memori RAM, dan mengalibrasi kesiapan modul sensor kamera secara bersamaan.
   - **Eliminasi Layar Putih (Zero White Screen Freeze)**: Menghilangkan jeda tampilan kosong saat pertama kali membuka aplikasi.
@@ -138,7 +138,7 @@ Aplikasi **TexCycle Versi 1.2** dirancang dengan arsitektur navigasi datar (*fla
 ### 2.7 Layar 7: Pengaturan & Diagnostik Memori (`SettingsView`)
 * **Komponen Tampilan (Ada Apa Saja):**
   - **Kartu Pilihan Bahasa Bilingual**: Pemilih tombol segmen (`ID` / `EN`) untuk beralih instan antara **Bahasa Indonesia** dan **English (US)** secara ringkas, alami, dan bebas teks berlebih (*Zero Text Bloat*).
-  - Kartu Profil Aplikasi *TexCycle v1.2 Advance Lens Edition*.
+  - Kartu Profil Aplikasi *TexCycle v1.3 Advance Lens Edition*.
   - Panel Diagnostik Ruang Penyimpanan Nyata: Menampilkan ukuran data SQLite dan folder foto (dalam satuan MB).
   - Tombol Pemeliharaan: *"Ekspor Riwayat ke CSV"*, *"Hapus Riwayat > 6 Bulan"*, dan *"Reset Data Riwayat"*.
   - Panel Informasi Profil Keamanan, Lisensi, dan Mode 100% Offline.

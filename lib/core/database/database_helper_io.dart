@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:intl/intl.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -94,15 +95,17 @@ class DatabaseHelper {
     return result.map((json) => ScanRecord.fromMap(json)).toList();
   }
 
+  static final DateFormat _dbDateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
+
   Future<Map<String, dynamic>> getStats30Days() async {
     final db = await instance.database;
     final now = DateTime.now();
-    final thirtyDaysAgo = now
-        .subtract(const Duration(days: 30))
-        .toIso8601String();
-    final sevenDaysAgo = now
-        .subtract(const Duration(days: 7))
-        .toIso8601String();
+    final thirtyDaysAgo = _dbDateFormat.format(
+      now.subtract(const Duration(days: 30)),
+    );
+    final sevenDaysAgo = _dbDateFormat.format(
+      now.subtract(const Duration(days: 7)),
+    );
 
     final recentResult = await db.query(
       'scans',
@@ -206,9 +209,9 @@ class DatabaseHelper {
 
   Future<int> deleteScansOlderThanMonths(int months) async {
     final db = await instance.database;
-    final cutoffDate = DateTime.now()
-        .subtract(Duration(days: months * 30))
-        .toIso8601String();
+    final cutoffDate = _dbDateFormat.format(
+      DateTime.now().subtract(Duration(days: months * 30)),
+    );
 
     final oldRows = await db.query(
       'scans',

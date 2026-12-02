@@ -11,7 +11,7 @@
 **TexCycle** is an offline Flutter mobile prototype for textile waste sorting, hazardous (B3) handling SOP guidance, and upcycling tutorials for micro-scale garment workshops (UMKM).
 
 - **Waste Taxonomy (8 Target Classes):**
-  - **Non-B3 (Upcyclable):** `kain_besar` (large fabric scraps >30 cm), `kain_sedang` (10–30 cm), `kain_kecil` (<10 cm), `benang` (thread/cord scraps), `kemasan` (roll packaging plastic).
+  - **Non-B3 (Upcyclable):** `kain_besar` (large fabric scraps), `kain_sedang` (medium fabric scraps), `kain_kecil` (small fabric trimmings), `benang` (thread/cord scraps), `kemasan` (roll packaging plastic & cardboard cores).
   - **B3 (Hazardous):** `limbah_cair` (dye/chemical liquid), `sludge` (dry textile WWTP sludge), `majun` (oil-contaminated rags), paired with a 5-step DLH handling checklist.
 - **DIY Upcycling Guides:** 6 offline step-by-step craft guides (`lib/core/constants/diy_data.dart`) with duration and difficulty filters.
 - **Bilingual UI & Local Storage:** In-app Indonesian (`id`) / English (`en`) switch (`lib/core/localization/app_locale.dart`), local SQLite history (`sqflite`), and CSV export (`share_plus`).
@@ -24,7 +24,7 @@
 **TexCycle** adalah prototipe aplikasi mobile Flutter offline untuk pemilahan limbah tekstil, panduan SOP penanganan limbah B3, dan tutorial pemanfaatan ulang (*upcycling*) bagi konveksi skala mikro (UMKM).
 
 - **Kategori Limbah (8 Kelas Target):**
-  - **Non-B3 (Dapat Diolah):** `kain_besar` (perca >30 cm), `kain_sedang` (10–30 cm), `kain_kecil` (<10 cm), `benang` (sisa benang/tali), `kemasan` (plastik gulungan).
+  - **Non-B3 (Dapat Diolah):** `kain_besar` (perca besar), `kain_sedang` (perca sedang), `kain_kecil` (serpihan perca), `benang` (sisa benang/tali), `kemasan` (plastik & karton gulungan).
   - **B3 (Berbahaya):** `limbah_cair` (pewarna/kimia), `sludge` (lumpur IPAL kering), `majun` (kain terkontaminasi oli), lengkap dengan panduan penanganan 5 langkah sesuai SOP DLH.
 - **Panduan DIY Upcycling:** 6 tutorial kerajinan offline (`lib/core/constants/diy_data.dart`) dengan filter durasi dan tingkat kesulitan.
 - **UI Dwibahasa & Penyimpanan Lokal:** Pilihan bahasa Indonesia (`id`) / Inggris (`en`) (`lib/core/localization/app_locale.dart`), riwayat SQLite lokal (`sqflite`), dan ekspor CSV (`share_plus`).

@@ -24,6 +24,7 @@ void main() {
     expect(find.text('Kain Sedang'), findsOneWidget);
     expect(find.text('Kain Kecil'), findsOneWidget);
     expect(find.text('Sisa Benang'), findsOneWidget);
+    expect(find.text('Kemasan'), findsOneWidget);
 
     // Verifikasi keberadaan tutorial awal
     expect(

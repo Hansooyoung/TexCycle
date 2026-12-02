@@ -60,7 +60,7 @@ class _SplashViewState extends State<SplashView>
       // Tahap 1: Memuat Basis Data SQLite Lokal
       if (mounted) {
         setState(() {
-          _loadingStatus = 'Menyiapkan Basis Data Riwayat...';
+          _loadingStatus = AppText.splashPreloadingDb;
           _progressValue = 0.40;
         });
       }
