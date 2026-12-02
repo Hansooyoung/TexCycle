@@ -68,3 +68,5 @@ app.*.map.json
 # Temporary Scraping Caches (Local Only)
 /dataset_texcycle/
 /dataset_texcycle_curated/
+/dataset_staging/
+/dataset_staging_r2/

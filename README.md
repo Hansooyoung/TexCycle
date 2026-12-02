@@ -1,8 +1,8 @@
 # TexCycle (v1.3.0 Prototype)
 
-> **Status (EN):** A visually audited, open-source training dataset (**224 verified images** across 8 waste classes from Wikimedia Commons, Hugging Face Fabrics, and TrashNet) is now included in [dataset_texcycle_verified/](dataset_texcycle_verified/) with full license provenance in [manifest.csv](dataset_texcycle_verified/metadata/manifest.csv). Run [texcycle_training.ipynb](texcycle_training.ipynb) on Google Colab (T4 GPU) to export updated `assets/models/texcycle_model.tflite` weights (field photos are recommended to further expand minority classes `majun`, `kain_kecil`, and `sludge`).
+> **Status (EN):** A visually audited, open-source training dataset (**290 verified images** across 8 waste classes from Wikimedia Commons, Openverse CC, Hugging Face Fabrics, and TrashNet) is now included in [dataset_texcycle_verified/](dataset_texcycle_verified/) with full license provenance in [manifest.csv](dataset_texcycle_verified/metadata/manifest.csv). Run [texcycle_training.ipynb](texcycle_training.ipynb) on Google Colab (T4 GPU) to export updated `assets/models/texcycle_model.tflite` weights (balanced `class_weight` is enabled automatically; field photos are still welcome to further expand `kain_kecil` and `majun`).
 >
-> **Status (ID):** Dataset training open-source terverifikasi (**224 gambar bersih hasil audit visual** untuk 8 kelas limbah dari Wikimedia Commons, Hugging Face Fabrics, dan TrashNet) kini sudah tersedia di [dataset_texcycle_verified/](dataset_texcycle_verified/) lengkap dengan lisensi & sumber di [manifest.csv](dataset_texcycle_verified/metadata/manifest.csv). Jalankan [texcycle_training.ipynb](texcycle_training.ipynb) di Google Colab (T4 GPU) untuk melatih & mengekspor bobot baru `assets/models/texcycle_model.tflite` (disarankan melengkapi foto lapangan tambahan untuk kelas minor `majun`, `kain_kecil`, dan `sludge`).
+> **Status (ID):** Dataset training open-source terverifikasi (**290 gambar bersih hasil audit visual** untuk 8 kelas limbah dari Wikimedia Commons, Openverse CC, Hugging Face Fabrics, dan TrashNet) kini sudah tersedia di [dataset_texcycle_verified/](dataset_texcycle_verified/) lengkap dengan lisensi & sumber di [manifest.csv](dataset_texcycle_verified/metadata/manifest.csv). Jalankan [texcycle_training.ipynb](texcycle_training.ipynb) di Google Colab (T4 GPU) untuk melatih & mengekspor bobot baru `assets/models/texcycle_model.tflite` (`class_weight` seimbang sudah aktif otomatis; foto lapangan tambahan tetap disarankan untuk memperkaya `kain_kecil` dan `majun`).
 
 ---
 
@@ -42,7 +42,7 @@
 │   └── models/
 │       ├── texcycle_model.tflite         # TFLite MobileNetV2 model
 │       └── labels.txt                    # 8 waste class labels
-├── dataset_texcycle_verified/            # 224 visually-verified open-source training images + manifest.csv
+├── dataset_texcycle_verified/            # 290 visually-verified open-source training images + manifest.csv
 ├── scripts/                              # Open-source dataset collection & QA audit scripts
 ├── lib/
 │   ├── core/constants/                   # diy_data.dart, waste_data.dart
