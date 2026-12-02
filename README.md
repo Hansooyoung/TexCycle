@@ -1,8 +1,8 @@
 # TexCycle (v1.3.0 Prototype)
 
-> **Status Reminder (EN):** The camera AI waste-scanning feature (`assets/models/texcycle_model.tflite`) **does not work normally yet** because **a real textile waste training dataset is not available yet**. Current TFLite weights come from the starter pipeline in [texcycle_training.ipynb](texcycle_training.ipynb), and the app displays an in-development prototype notice on the home screen (`beta` branch).
+> **Status (EN):** A visually audited, open-source training dataset (**224 verified images** across 8 waste classes from Wikimedia Commons, Hugging Face Fabrics, and TrashNet) is now included in [dataset_texcycle_verified/](dataset_texcycle_verified/) with full license provenance in [manifest.csv](dataset_texcycle_verified/metadata/manifest.csv). Run [texcycle_training.ipynb](texcycle_training.ipynb) on Google Colab (T4 GPU) to export updated `assets/models/texcycle_model.tflite` weights (field photos are recommended to further expand minority classes `majun`, `kain_kecil`, and `sludge`).
 >
-> **Catatan Status (ID):** Fitur pemindaian kamera AI (`assets/models/texcycle_model.tflite`) **belum berfungsi normal** karena **dataset training limbah tekstil asli belum tersedia**. Bobot model saat ini masih berasal dari pipeline awal di [texcycle_training.ipynb](texcycle_training.ipynb), dan layar beranda aplikasi menampilkan penanda prototipe dalam pengembangan (branch `beta`).
+> **Status (ID):** Dataset training open-source terverifikasi (**224 gambar bersih hasil audit visual** untuk 8 kelas limbah dari Wikimedia Commons, Hugging Face Fabrics, dan TrashNet) kini sudah tersedia di [dataset_texcycle_verified/](dataset_texcycle_verified/) lengkap dengan lisensi & sumber di [manifest.csv](dataset_texcycle_verified/metadata/manifest.csv). Jalankan [texcycle_training.ipynb](texcycle_training.ipynb) di Google Colab (T4 GPU) untuk melatih & mengekspor bobot baru `assets/models/texcycle_model.tflite` (disarankan melengkapi foto lapangan tambahan untuk kelas minor `majun`, `kain_kecil`, dan `sludge`).
 
 ---
 
@@ -37,10 +37,13 @@
 ```text
 ├── .github/workflows/flutter_ci.yml      # GitHub Actions format, analyze & test CI
 ├── assets/
+│   ├── diagrams/                         # Flowchart & ERD diagrams (v1.3)
 │   ├── icons/                            # App icon assets
 │   └── models/
-│       ├── texcycle_model.tflite         # Placeholder/starter TFLite model (needs real training data)
+│       ├── texcycle_model.tflite         # TFLite MobileNetV2 model
 │       └── labels.txt                    # 8 waste class labels
+├── dataset_texcycle_verified/            # 224 visually-verified open-source training images + manifest.csv
+├── scripts/                              # Open-source dataset collection & QA audit scripts
 ├── lib/
 │   ├── core/constants/                   # diy_data.dart, waste_data.dart
 │   ├── core/database/                    # SQLite helper (IO & web stubs)

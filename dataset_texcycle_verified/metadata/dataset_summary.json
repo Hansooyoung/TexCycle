@@ -1,0 +1,18 @@
+{
+  "total_verified_images": 224,
+  "classes": {
+    "kain_besar": 58,
+    "kain_sedang": 52,
+    "kain_kecil": 6,
+    "benang": 16,
+    "kemasan": 60,
+    "limbah_cair": 19,
+    "sludge": 9,
+    "majun": 4
+  },
+  "sources": [
+    "Wikimedia Commons (Visually Audited Contact Sheets)",
+    "HuggingFace: jiangbingo/textile-color-difference-dataset",
+    "HuggingFace: garythung/trashnet (cardboard & plastic)"
+  ]
+}
