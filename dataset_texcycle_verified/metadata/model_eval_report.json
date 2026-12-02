@@ -1,0 +1,153 @@
+{
+  "tflite_size_mb": 2.592,
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "input_dtype": "<class 'numpy.float32'>",
+  "output_shape": [
+    1,
+    8
+  ],
+  "output_dtype": "<class 'numpy.float32'>",
+  "val_samples": 58,
+  "val_accuracy": 0.7069,
+  "macro_f1": 0.5324,
+  "weighted_f1": 0.6811,
+  "avg_confidence": 0.8379,
+  "avg_latency_ms_cpu": 44.05,
+  "per_class": {
+    "kain_besar": {
+      "precision": 0.6923,
+      "recall": 0.75,
+      "f1": 0.72,
+      "support": 12
+    },
+    "kain_sedang": {
+      "precision": 0.6667,
+      "recall": 0.6,
+      "f1": 0.6316,
+      "support": 10
+    },
+    "kain_kecil": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "benang": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9474,
+      "support": 9
+    },
+    "kemasan": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889,
+      "support": 12
+    },
+    "limbah_cair": {
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714,
+      "support": 5
+    },
+    "sludge": {
+      "precision": 0.4286,
+      "recall": 0.6,
+      "f1": 0.5,
+      "support": 5
+    },
+    "majun": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    }
+  },
+  "confusion_matrix": [
+    [
+      9,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ]
+  ]
+}

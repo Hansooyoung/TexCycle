@@ -65,8 +65,9 @@ app.*.map.json
 /paper/
 *.docx
 
-# Temporary Scraping Caches (Local Only)
+# Temporary Scraping Caches & Local ML Venv (Local Only)
 /dataset_texcycle/
 /dataset_texcycle_curated/
 /dataset_staging/
 /dataset_staging_r2/
+/.venv_train/
