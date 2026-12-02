@@ -64,3 +64,8 @@ app.*.map.json
 # Paper & Competition Documents (Local Only)
 /paper/
 *.docx
+
+# Local ML Training Dataset (Large Binary Images)
+/dataset_texcycle/
+/dataset_texcycle_curated/
+/dataset_texcycle_verified/

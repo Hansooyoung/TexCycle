@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:texcycle/core/constants/waste_data.dart';
 import 'package:texcycle/core/localization/app_locale.dart';
 import 'package:texcycle/models/scan_record.dart';
+import 'package:texcycle/services/classifier_service_io.dart';
 
 void main() {
   group('1. Pengujian WasteData & Klasifikasi 8 Kategori Limbah', () {
@@ -240,6 +241,22 @@ void main() {
       expect(b3Cat.prosedurB3.first, contains('DILARANG KERAS'));
       AppLocale.setLocale('en');
       expect(b3Cat.prosedurB3.first, contains('STRICTLY FORBIDDEN'));
+    });
+  });
+
+  group('5. Pengujian Normalisasi Probabilitas ClassifierService', () {
+    test('Output softmax [0..1] (sum ≈ 1) tidak dikompresi ulang', () {
+      final softmaxOut = [0.92, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01];
+      final probs = ClassifierService.normalizeProbabilitiesForTest(softmaxOut);
+      expect(probs.first, closeTo(0.92, 1e-6));
+      expect(probs.reduce((a, b) => a + b), closeTo(1.0, 1e-6));
+    });
+
+    test('Logits mentah dinormalisasi menjadi distribusi softmax valid', () {
+      final logits = [5.0, 1.0, 0.0, -1.0, -1.0, -1.0, -1.0, -1.0];
+      final probs = ClassifierService.normalizeProbabilitiesForTest(logits);
+      expect(probs.first, greaterThan(0.95));
+      expect(probs.reduce((a, b) => a + b), closeTo(1.0, 1e-6));
     });
   });
 }
